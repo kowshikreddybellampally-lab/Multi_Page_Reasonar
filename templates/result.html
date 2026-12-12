@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepReason — Results</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f4fb;margin:0;padding:32px;color:#20243a}
+    main{max-width:900px;margin:20px auto;background:white;padding:32px;border-radius:14px}
+    section{padding:18px;margin:18px 0;background:#f7f8fc;border-radius:9px}
+    h1,h2{color:#3949ab}.excerpt{border-top:1px solid #ddd;padding-top:10px;margin-top:10px}
+    a{color:#3949ab}
+  </style>
+</head>
+<body><main>
+  <h1>Analysis results</h1>
+  {% if error %}
+    <section><h2>Unable to process document</h2><p>{{ error }}</p></section>
+  {% else %}
+    <p>{{ results|length }} question(s) answered · {{ total_sections }} sections · {{ processing_time }} seconds</p>
+    {% for item in results %}
+      <section>
+        <h2>Question {{ loop.index }}</h2><p>{{ item.question }}</p>
+        <h2>Answer</h2><p>{{ item.answer }}</p>
+        <h2>Reasoning</h2><p>{{ item.reasoning }}</p>
+        <h2>Relevant sections</h2>
+        {% for section in item.relevant_sections %}
+          <div class="excerpt"><strong>{{ section.title }}</strong><p>{{ section.content[:500] }}{% if section.content|length > 500 %}…{% endif %}</p></div>
+        {% else %}
+          <p>No matching sections were selected.</p>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  {% endif %}
+  <p><a href="/">← Analyze another PDF</a></p>
+</main></body></html>
