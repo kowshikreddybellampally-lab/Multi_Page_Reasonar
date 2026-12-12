@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepReason — PDF Q&A</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f4fb;margin:0;padding:32px;color:#20243a}
+    main{max-width:760px;margin:30px auto;background:white;padding:32px;border-radius:14px;box-shadow:0 8px 28px #18204a18}
+    h1{margin-top:0;color:#3949ab}label{display:block;font-weight:bold;margin:20px 0 8px}
+    input,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd1e0;border-radius:7px}
+    textarea{min-height:150px}button{margin-top:20px;padding:12px 22px;border:0;border-radius:7px;background:#3949ab;color:white;font-weight:bold;cursor:pointer}
+    .message{background:#fff0f0;padding:12px;border-radius:7px;color:#9b2525}
+    small{color:#626a80}
+  </style>
+</head>
+<body><main>
+  <h1>DeepReason</h1>
+  <p>Upload a PDF and ask questions. Enter one question per line.</p>
+  {% with messages = get_flashed_messages() %}
+    {% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}
+  {% endwith %}
+  <form method="post" enctype="multipart/form-data">
+    <label for="file">PDF document</label>
+    <input id="file" name="file" type="file" accept=".pdf,application/pdf" required>
+    <small>Maximum upload size: 16 MB.</small>
+    <label for="questions">Questions</label>
+    <textarea id="questions" name="questions" placeholder="What is the document about?&#10;What are the key findings?" required></textarea>
+    <button type="submit">Analyze document</button>
+  </form>
+  <p><small>AI answers require an NVIDIA API key configured in your .env file.</small></p>
+</main></body></html>
